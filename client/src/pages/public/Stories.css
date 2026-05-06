@@ -1,0 +1,221 @@
+.stories-page {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+}
+
+.stories-hero {
+  background: var(--charcoal);
+  padding: 64px 0 56px;
+  text-align: center;
+}
+
+.stories-hero__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--terracotta-light);
+  margin-bottom: 12px;
+}
+
+.stories-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.stories-hero h1 em {
+  font-style: italic;
+  color: var(--sand-dark);
+}
+
+.stories-hero__sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ── Filters ── */
+.stories-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 0 32px;
+}
+
+.stories-filters__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1.5px solid var(--sand-dark);
+  border-radius: 10px;
+  padding: 10px 16px;
+  max-width: 520px;
+  color: var(--warm-gray-light);
+  transition: border-color 0.2s;
+}
+
+.stories-filters__search:focus-within {
+  border-color: var(--terracotta);
+}
+
+.stories-filters__search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  background: transparent;
+  font-family: var(--font-body);
+}
+
+.stories-filters__search input::placeholder {
+  color: var(--warm-gray-lighter);
+}
+
+.stories-filters__search button {
+  color: var(--warm-gray-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  transition: color 0.15s;
+}
+
+.stories-filters__search button:hover {
+  color: var(--terracotta);
+}
+
+.stories-filters__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stories-type-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: var(--sand);
+  border: 1.5px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--warm-gray);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.stories-type-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.stories-type-btn.active {
+  background: var(--terracotta);
+  color: white;
+  border-color: var(--terracotta);
+}
+
+.stories-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(193, 80, 46, 0.08);
+  color: var(--terracotta);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(193, 80, 46, 0.2);
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s;
+  font-family: var(--font-body);
+}
+
+.stories-clear-btn:hover {
+  background: rgba(193, 80, 46, 0.15);
+}
+
+/* Grid */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-bottom: 64px;
+}
+
+/* Empty */
+.stories-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.stories-empty span {
+  font-size: 3rem;
+}
+
+.stories-empty h3 {
+  font-size: 1.4rem;
+  color: var(--charcoal);
+}
+
+.stories-empty p {
+  color: var(--warm-gray);
+  font-size: 0.9rem;
+}
+
+/* Pagination */
+.stories-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 80px;
+}
+
+.stories-page-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1.5px solid var(--sand-dark);
+  color: var(--warm-gray);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.stories-page-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.stories-page-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+}
+
+.stories-page-btn--prev,
+.stories-page-btn--next {
+  padding: 0 16px;
+}
+
+@media (max-width: 900px) {
+  .stories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .stories-grid { grid-template-columns: 1fr; }
+  .stories-filters__types { gap: 6px; }
+  .stories-type-btn { font-size: 0.75rem; padding: 6px 10px; }
+}
