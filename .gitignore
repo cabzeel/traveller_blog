@@ -13,6 +13,9 @@ client/.vite/
 **/.env
 **/.env.local
 
+#seed data
+seed.js
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
